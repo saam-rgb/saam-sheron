@@ -1,108 +1,69 @@
-# 🚀 Saam Sheron Portfolio
+# Saam Sheron — Portfolio
 
-Welcome to my portfolio repository! This project showcases my work as a **MERN Stack Developer** and highlights my projects, skills, and professional achievements.
+React 18 + Vite + TypeScript (strict), Tailwind 3 (named tokens only), React Router 6, Motion, Lucide. Static SPA, no backend. Deployed on Vercel.
 
-## 🖥️ Live Portfolio  
-Check out the live version here: [**Saam Sheron Portfolio**](https://saam-sheron.vercel.app/)
+## Run locally
 
----
-
-## 📋 About the Portfolio
-This is a **single-page portfolio** website built using modern web technologies. It highlights:  
-- **Projects**: Frontend, backend, and full-stack applications.  
-- **Skills**: Proficiency in **React**, **Node.js**, **MongoDB**, and more.  
-- **Resume**: Downloadable resume for recruiters and collaborators.  
-- **Contact Form**: Integrated with **Email.js** for seamless communication.  
-- **Social Links**: Connect with me on GitHub, LinkedIn, and Instagram.
-
----
-
-## 🛠️ Tech Stack
-- **Vite**: Modern build tool for fast development.  
-- **React.js**: Component-based UI library for building dynamic interfaces.  
-- **Tailwind CSS**: Utility-first CSS for responsive and modern styling.  
-- **Email.js**: For functional and backend-free contact forms.  
-- **React Scroll**: Smooth scrolling between portfolio sections.  
-- **Vercel**: Deployment platform for hosting.
-
----
-
-## 🌟 Key Features
-- **Blazing Fast**: Powered by Vite for rapid load and development times.  
-- **Responsive Design**: Optimized for all screen sizes—desktop, tablet, and mobile.  
-- **SEO Optimized**: Structured data, meta tags, and descriptive alt attributes for search engines.  
-- **User-Friendly Navigation**: Smooth scrolling and intuitive section links.  
-- **Dynamic Sections**:
-  - **Projects**: Showcases my best work with live links and source code.  
-  - **Resume**: One-click download for recruiters.  
-  - **Contact**: Functional contact form integrated with **Email.js**.  
-
----
-
-## 📂 Folder Structure
-```
-src/
-│── assets/          # Images and icons
-│── components/      # Reusable components (Navbar, Footer, ProjectCards, etc.)
-│── pages/           # Section components (Home, About, Projects, Contact, Resume)
-│── App.jsx          # Main application file
-│── main.jsx         # React entry point
-│── tailwind.config.js # Tailwind CSS configuration
-│── index.html       # Main HTML file
-public/
-│── data/            # JSON files (projects.json, etc.)
-│── images/          # Static assets like images
+```bash
+npm install
+npm run dev          # http://localhost:5173
 ```
 
----
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server. Placeholders show a console warning. |
+| `npm run typecheck` | `tsc -b`, no emit. |
+| `npm run check:placeholders` | Lists every placeholder still on the site, grouped by page. Fails while any remain. |
+| `npm run build` | **Production build.** Runs the placeholder check, type-check, Vite build, then pre-renders per-route `<head>` metadata. **Fails while placeholders remain.** |
+| `npm run build:preview` | Same as build, with `ALLOW_PLACEHOLDERS=true`. For previews only. |
+| `npm run preview` | Serves `dist/`. |
+| `npm run audit:a11y` | axe audit on every route (mobile + desktop). Needs Chrome installed and the site served (see the script header). |
 
-## 🎯 SEO & Accessibility
-- **Meta Tags**: Optimized title, description, and Open Graph tags for better ranking.  
-- **JSON-LD Schema**: Structured data for search engines.  
-- **Descriptive Alt Attributes**: Added for all images, such as:  
-  ```html
-  <img src="skyfreight.png" alt="SkyFreight - Air Cargo Transport Website" />
-  ```
-- **Fast Performance**: Optimized build with Vite for better Lighthouse scores.  
+## Where to edit content
 
----
+All copy lives in typed files in [src/content/](src/content/). Pages and components only render it.
 
-## 📧 Contact Me
-Feel free to reach out:  
-- **Portfolio**: [saam-sheron.vercel.app](https://saam-sheron.vercel.app/)  
-- **Email**: saamsallvin@gmail.com  
-- **LinkedIn**: [linkedin.com/in/saam-sheron](https://linkedin.com/in/saam-sheron)  
-- **GitHub**: [github.com/saam-rgb](https://github.com/saam-rgb)  
+| File | Controls |
+| --- | --- |
+| `site.ts` | Name, role, hero, facts, approach, About, Contact (email, location, availability), nav, resume link |
+| `projects.ts` | Selected Work cards, project status, features, last-updated |
+| `experience.ts`, `capabilities.ts` | Experience timeline and capability groups |
+| `healthcare.ts`, `trailed.ts`, `restaurant.ts` | The three case studies (including the Trailed architecture diagram data) |
+| `seo.ts` | Titles, descriptions, canonical URLs, JSON-LD, sitemap routes |
 
----
+A value written as `{ placeholder: 'hint' }` (or a bracketed string) renders as a visible placeholder. Replace it with real text. Don't invent numbers, user counts or completion claims.
 
-## 🚀 How to Run Locally
-1. Clone this repository:  
-   ```bash
-   git clone https://github.com/saam-rgb/saam-sheron.git
-   ```
-2. Navigate to the project folder:  
-   ```bash
-   cd saam-sheron
-   ```
-3. Install dependencies:  
-   ```bash
-   npm install
-   ```
-4. Start the development server (Vite uses port `5173` by default):  
-   ```bash
-   npm run dev
-   ```
-5. Open your browser and visit:  
-   ```
-   http://localhost:5173
-   ```
+Update `SITE_URL` in `seo.ts`/`site.ts` and in `public/robots.txt` and `public/sitemap.xml` if the domain changes.
 
----
+## Add your resume
 
-## 📝 License
-This project is **open-source** and available under the MIT License.
+Replace [public/resume.pdf](public/resume.pdf) with your real PDF, keeping the filename. Delete `public/RESUME-TODO.txt`.
 
----
+## Add your portrait
 
-### 🎨 Designed & Developed by [**Saam Sheron**](https://linkedin.com/in/saam-sheron)  
+1. Put the images in `public/`, e.g. `portrait-1200.jpg` plus `portrait-800.webp` and `portrait-1200.webp` (4:5 ratio works best).
+2. In `src/content/site.ts`, set `hero.portrait.image`:
+
+```ts
+image: {
+  src: '/portrait-1200.jpg',
+  webpSrcSet: '/portrait-800.webp 800w, /portrait-1200.webp 1200w',
+  width: 1200,
+  height: 1500,
+  alt: 'Saam Sheron',
+}
+```
+
+Always give real `width`/`height` so the layout doesn't shift. The About section's second photo works the same way. Replace `public/og/default.png` (1200×630) to change the link-preview image.
+
+## Deploy to Vercel
+
+1. Push the repo and import it in Vercel. Framework preset: **Vite**. Build command: `npm run build`. Output: `dist`.
+2. [vercel.json](vercel.json) already rewrites all routes to `index.html` (so refreshing `/work/trailed` works) and sets caching and security headers.
+3. The production build **fails while placeholders remain**. Until you've filled them in, add an environment variable `ALLOW_PLACEHOLDERS=true` for the **Preview** environment only. Don't set it for Production.
+4. Before going live: `npm run check:placeholders` should pass, then `npm run build`.
+
+## Notes
+
+- Unknown URLs render the in-app 404 (marked `noindex`), but Vercel's SPA rewrite returns HTTP 200 for them.
+- Fonts are self-hosted (`@fontsource`); nothing is loaded from third-party origins.

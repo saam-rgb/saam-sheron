@@ -1,0 +1,2 @@
+public/resume.pdf is a placeholder file. Replace it with the real resume (keep the filename).
+Delete this note afterwards. (Note: public/Saam-Sheron-Software-dev.pdf is the old resume and is no longer linked.)
